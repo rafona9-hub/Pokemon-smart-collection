@@ -1,109 +1,676 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pokémon Smart Collection</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101014">
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<title>Pokémon Smart Collection</title>
 
-        body {
-            background: #121212;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 30px 15px;
-        }
+<style>
 
-        h1 {
-            color: #e5c66b;
-        }
+:root {
+    --fondo: #101014;
+    --tarjeta: #1b1b21;
+    --dorado: #e5c66b;
+    --borde: #50442d;
+    --texto: #f5f5f5;
+    --secundario: #b8b8c0;
+}
 
-        .card {
-            max-width: 450px;
-            margin: auto;
-            background: #1e1e1e;
-            border: 1px solid #c5a059;
-            border-radius: 20px;
-            padding: 25px;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        .status {
-            color: #69d391;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        .boton {
-            display: block;
-            background: #e5c66b;
-            color: #171717;
-            padding: 16px 12px;
-            margin-top: 25px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 16px;
-            transition: 0.2s;
-        }
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
 
-        .boton:hover {
-            background: #f5dc91;
-        }
+header {
+    padding: 18px;
+    border-bottom: 1px solid var(--borde);
+    background: #141418;
+}
 
-        .boton:active {
-            transform: scale(0.97);
-        }
+.marca {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
 
-        .descripcion {
-            font-size: 12px;
-            color: #bcbcbc;
-            margin-top: 10px;
-        }
+.logo {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+}
 
-        footer {
-            margin-top: 30px;
-            color: #999;
-            font-size: 12px;
-        }
-    </style>
+.marca strong {
+    color: var(--dorado);
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.marca small {
+    display: block;
+    color: var(--secundario);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 14px;
+    border-bottom: 1px solid #292929;
+}
+
+nav a {
+    color: var(--secundario);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: var(--dorado);
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: radial-gradient(
+        ellipse at top,
+        #3b301c,
+        #101014 70%
+    );
+}
+
+.etiqueta {
+    color: var(--dorado);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(32px, 7vw, 60px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+h1 span {
+    color: var(--dorado);
+}
+
+.hero p {
+    color: var(--secundario);
+    max-width: 620px;
+    margin: 20px auto;
+}
+
+.boton {
+    display: inline-block;
+    background: var(--dorado);
+    color: #141414;
+    padding: 14px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.boton:hover {
+    background: #f6dfa0;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 15px;
+}
+
+section {
+    padding: 35px 0;
+    scroll-margin-top: 20px;
+}
+
+h2 {
+    color: var(--dorado);
+    text-align: center;
+    font-size: 27px;
+}
+
+.subtitulo {
+    color: var(--secundario);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(230px, 1fr)
+    );
+    gap: 16px;
+}
+
+.tarjeta {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.tarjeta h3 {
+    margin: 10px 0;
+}
+
+.tarjeta p {
+    color: var(--secundario);
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.icono {
+    font-size: 28px;
+    color: var(--dorado);
+}
+
+.coleccion {
+    text-align: center;
+}
+
+.pin {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    margin: 12px auto 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    border: 3px solid var(--acento);
+    background: radial-gradient(
+        circle at 30% 20%,
+        var(--brillo),
+        #151515 80%
+    );
+    color: var(--acento);
+    box-shadow: 0 8px 20px #0008;
+    line-height: 1.3;
+}
+
+.pin strong {
+    font-size: 20px;
+}
+
+.pin small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+.estado {
+    display: inline-block;
+    border: 1px solid #555;
+    border-radius: 20px;
+    padding: 5px 13px;
+    font-size: 11px;
+    color: var(--secundario);
+    margin-top: 15px;
+}
+
+.disponible {
+    border-color: #4a795d;
+    color: #8bd5a4;
+}
+
+.paso {
+    display: flex;
+    gap: 16px;
+    margin: 15px 0;
+    align-items: flex-start;
+}
+
+.numero {
+    min-width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--dorado);
+    color: var(--dorado);
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.paso h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+}
+
+.paso p {
+    margin: 0;
+    color: var(--secundario);
+    font-size: 14px;
+}
+
+details {
+    background: var(--tarjeta);
+    border: 1px solid #383838;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 10px 0;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+details p {
+    color: var(--secundario);
+    font-size: 14px;
+}
+
+footer {
+    border-top: 1px solid var(--borde);
+    text-align: center;
+    padding: 35px 20px;
+    color: var(--secundario);
+    font-size: 12px;
+}
+
+footer strong {
+    color: var(--dorado);
+}
+
+footer a {
+    color: var(--dorado);
+    text-decoration: none;
+}
+
+</style>
 </head>
 
-<body>
+<body id="inicio">
 
-    <div class="card">
+<header>
+    <div class="marca">
 
-        <h1>Pokémon Smart Collection</h1>
+        <svg class="logo" viewBox="0 0 48 48"
+             fill="none" stroke="#e5c66b"
+             stroke-width="2">
 
-        <h2>30th Celebration</h2>
+            <circle cx="24" cy="24" r="21"/>
+            <path d="M4 24 H18 M30 24 H44"/>
+            <circle cx="24" cy="24" r="6"/>
+            <path d="M31 9 Q43 15 40 25"/>
+            <path d="M28 14 Q36 17 35 23"/>
 
-        <p>Classic Collection</p>
+        </svg>
 
-        <p>PIN: P30-CC-0001</p>
+        <div>
+            <strong>SMART COLLECTION</strong>
+            <small>PHYSICAL × DIGITAL</small>
+        </div>
 
-        <hr>
+    </div>
+</header>
 
-        <p class="status">
-            Colección digital disponible
-        </p>
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#proyecto">Proyecto</a>
+    <a href="#colecciones">Colecciones</a>
+    <a href="#uso">Cómo funciona</a>
+    <a href="#ayuda">Ayuda</a>
+</nav>
 
-        <p>Bienvenido a tu colección digital.</p>
+<div class="hero">
 
-        <a class="boton"
-           href="expansiones/30th-classic.html">
-            Consultar catálogo de cartas
-        </a>
+    <div class="etiqueta">
+        Una nueva forma de coleccionar
+    </div>
 
-        <p class="descripcion">
-            Explora las 30 cartas de Classic Collection
-        </p>
+    <h1>
+        Más que un pin.<br>
+        <span>
+            Una colección en tus manos.
+        </span>
+    </h1>
+
+    <p>
+        Coleccionables artesanales elaborados
+        con sobres de Pokémon TCG e integrados
+        con tecnología NFC.
+    </p>
+
+    <a class="boton" href="#colecciones">
+        Descubrir colecciones
+    </a>
+
+</div>
+
+<main>
+
+<section id="proyecto">
+
+    <h2>El proyecto</h2>
+
+    <p class="subtitulo">
+        Conectamos el coleccionismo físico
+        con una experiencia digital.
+    </p>
+
+    <div class="grid">
+
+        <article class="tarjeta">
+            <div class="icono">◎</div>
+            <h3>Tecnología NFC</h3>
+            <p>
+                Acerca tu celular compatible
+                para acceder al contenido digital
+                asociado con tu pin.
+            </p>
+        </article>
+
+        <article class="tarjeta">
+            <div class="icono">▤</div>
+            <h3>Colecciones temáticas</h3>
+            <p>
+                Cada expansión cuenta con su
+                propia identidad, catálogo
+                y contenido digital.
+            </p>
+        </article>
+
+        <article class="tarjeta">
+            <div class="icono">♻</div>
+            <h3>Fabricación artesanal</h3>
+            <p>
+                Reutilizamos envoltorios de
+                Pokémon TCG para crear nuevas
+                piezas coleccionables.
+            </p>
+        </article>
+
+        <article class="tarjeta">
+            <div class="icono">◇</div>
+            <h3>Sin aplicaciones adicionales</h3>
+            <p>
+                Explora el contenido desde
+                el navegador de tu celular
+                compatible con NFC.
+            </p>
+        </article>
 
     </div>
 
-    <footer>
-        Proyecto artesanal independiente - No oficial
-    </footer>
+</section>
+
+<section id="colecciones">
+
+    <h2>Nuestras colecciones</h2>
+
+    <p class="subtitulo">
+        Cada pin. Una expansión.
+        Una experiencia diferente.
+    </p>
+
+    <div class="grid">
+
+        <article class="tarjeta coleccion">
+
+            <div class="pin"
+                 style="--acento:#e5c66b;
+                        --brillo:#78602b;">
+
+                <strong>30th</strong>
+                <span>CLASSIC</span>
+                <small>SMART PIN</small>
+
+            </div>
+
+            <h3>30th Celebration</h3>
+            <p>Classic Collection</p>
+
+            <span class="estado disponible">
+                Prototipo funcional
+            </span>
+
+        </article>
+
+        <article class="tarjeta coleccion">
+
+            <div class="pin"
+                 style="--acento:#bd9ae9;
+                        --brillo:#513174;">
+
+                <strong>PITCH</strong>
+                <span>BLACK</span>
+                <small>SMART PIN</small>
+
+            </div>
+
+            <h3>Pitch Black</h3>
+            <p>Colección temática</p>
+
+            <span class="estado">
+                Próximamente
+            </span>
+
+        </article>
+
+        <article class="tarjeta coleccion">
+
+            <div class="pin"
+                 style="--acento:#87d5b9;
+                        --brillo:#285d50;">
+
+                <strong>PERFECT</strong>
+                <span>ORDER</span>
+                <small>SMART PIN</small>
+
+            </div>
+
+            <h3>Perfect Order</h3>
+            <p>Colección temática</p>
+
+            <span class="estado">
+                Próximamente
+            </span>
+
+        </article>
+
+        <article class="tarjeta coleccion">
+
+            <div class="pin"
+                 style="--acento:#f0a16c;
+                        --brillo:#76372b;">
+
+                <strong>DELTA</strong>
+                <span>REIGN</span>
+                <small>SMART PIN</small>
+
+            </div>
+
+            <h3>Delta Reign</h3>
+            <p>Colección temática</p>
+
+            <span class="estado">
+                Próximamente
+            </span>
+
+        </article>
+
+    </div>
+
+</section>
+
+<section id="uso">
+
+    <h2>Cómo utilizar tu Smart Pin</h2>
+
+    <div class="tarjeta">
+
+        <div class="paso">
+            <div class="numero">1</div>
+            <div>
+                <h3>Activa el NFC</h3>
+                <p>
+                    Comprueba que tu teléfono sea
+                    compatible y activa la función
+                    NFC si es necesario.
+                </p>
+            </div>
+        </div>
+
+        <div class="paso">
+            <div class="numero">2</div>
+            <div>
+                <h3>Acerca el pin</h3>
+                <p>
+                    Con el celular desbloqueado,
+                    acerca la etiqueta del pin
+                    a la zona de lectura NFC.
+                </p>
+            </div>
+        </div>
+
+        <div class="paso">
+            <div class="numero">3</div>
+            <div>
+                <h3>Abre la colección</h3>
+                <p>
+                    Selecciona la notificación
+                    o enlace que aparezca
+                    en tu dispositivo.
+                </p>
+            </div>
+        </div>
+
+        <div class="paso">
+            <div class="numero">4</div>
+            <div>
+                <h3>Explora</h3>
+                <p>
+                    Consulta el catálogo y las
+                    funciones disponibles para
+                    tu expansión.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="ayuda">
+
+    <h2>Preguntas frecuentes</h2>
+
+    <details>
+        <summary>
+            ¿Necesito instalar una aplicación?
+        </summary>
+        <p>
+            No. Un celular compatible con lectura
+            de enlaces NFC puede abrir el contenido
+            directamente en su navegador.
+        </p>
+    </details>
+
+    <details>
+        <summary>
+            ¿El pin necesita batería?
+        </summary>
+        <p>
+            No. Las etiquetas NFC son pasivas
+            y reciben energía durante la lectura
+            realizada por el celular.
+        </p>
+    </details>
+
+    <details>
+        <summary>
+            ¿Necesito conexión a internet?
+        </summary>
+        <p>
+            Sí. El contenido digital está alojado
+            en una plataforma web.
+        </p>
+    </details>
+
+    <details>
+        <summary>
+            ¿Todos los pines muestran lo mismo?
+        </summary>
+        <p>
+            No. Cada expansión cuenta con su
+            propio catálogo y contenido asociado.
+        </p>
+    </details>
+
+    <details>
+        <summary>
+            ¿Qué hago si mi celular no lee el pin?
+        </summary>
+        <p>
+            Comprueba que el NFC esté activado,
+            desbloquea el teléfono, retira fundas
+            metálicas si las utilizas e intenta
+            acercar el pin a diferentes zonas
+            de la parte posterior del celular.
+        </p>
+    </details>
+
+    <details>
+        <summary>
+            ¿Es un producto oficial de Pokémon?
+        </summary>
+        <p>
+            No. Smart Collection es un proyecto
+            artesanal independiente, sin afiliación
+            oficial con The Pokémon Company.
+        </p>
+    </details>
+
+</section>
+
+</main>
+
+<footer>
+
+    <strong>SMART COLLECTION</strong>
+
+    <p>Physical × Digital</p>
+
+    <p>
+        Proyecto artesanal independiente.
+        Producto no oficial.
+    </p>
+
+    <p>
+        Pokémon y sus marcas pertenecen
+        a sus respectivos titulares.
+    </p>
+
+    <p>2026 · Versión 2.0</p>
+
+    <a href="#inicio">Volver arriba ↑</a>
+
+</footer>
 
 </body>
 </html>

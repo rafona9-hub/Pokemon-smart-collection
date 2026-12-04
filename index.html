@@ -1384,16 +1384,147 @@ on el celular desbloqueado,
     <a href="#inicio">Volver arriba ↑</a>
 
 </footer>
-<script>
-const encabezadoFijo = document.querySelector('.encabezado-fijo');
 
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 80) {
-        encabezadoFijo.classList.add('compacto');
-    } else {
-        encabezadoFijo.classList.remove('compacto');
+<script>
+(function () {
+
+    "use strict";
+
+    const encabezado =
+        document.querySelector(".encabezado-fijo");
+
+    const enlaces =
+        document.querySelectorAll("nav a");
+
+    const secciones =
+        document.querySelectorAll("main section");
+
+    if (!encabezado) return;
+
+    function marcarActivo(id) {
+
+        enlaces.forEach(function (enlace) {
+
+            const activo =
+                enlace.getAttribute("href") === "#" + id;
+
+            enlace.classList.toggle("activo", activo);
+
+            if (activo) {
+                enlace.setAttribute(
+                    "aria-current", "location"
+                );
+            } else {
+                enlace.removeAttribute("aria-current");
+            }
+
+        });
+
     }
-});
+
+    function actualizar() {
+
+        const y = Math.max(
+            window.scrollY || 0,
+            document.documentElement.scrollTop || 0
+        );
+
+        // Encabezado compacto
+
+        if (y > 100) {
+
+            encabezado.classList.add("compacto");
+
+        } else if (y < 20) {
+
+            encabezado.classList.remove("compacto");
+
+        }
+
+        // Ajustar espacio del encabezado
+
+        const altura = encabezado.offsetHeight;
+
+        document.documentElement.style.setProperty(
+            "--altura-menu",
+            altura + "px"
+        );
+
+        // Detectar seccion visible
+
+        let activa = "inicio";
+
+        secciones.forEach(function (seccion) {
+
+            if (
+                seccion.getBoundingClientRect().top
+                <= altura + 80
+            ) {
+                activa = seccion.id;
+            }
+
+        });
+
+        // Detectar final de pagina
+
+        if (
+            y > 100 &&
+            y + window.innerHeight >=
+            document.documentElement.scrollHeight - 10
+        ) {
+            activa = "ayuda";
+        }
+
+        marcarActivo(activa);
+
+    }
+
+    // Actualizar durante el desplazamiento
+
+    window.addEventListener(
+        "scroll", actualizar,
+        { passive: true }
+    );
+
+    window.addEventListener(
+        "resize", actualizar
+    );
+
+    window.addEventListener(
+        "pageshow", actualizar
+    );
+
+    // Detectar cambios de altura
+
+    if ("ResizeObserver" in window) {
+
+        const observador =
+            new ResizeObserver(actualizar);
+
+        observador.observe(encabezado);
+
+    }
+
+    // Actualizar al seleccionar un apartado
+
+    enlaces.forEach(function (enlace) {
+
+        enlace.addEventListener("click", function () {
+
+            const id = enlace
+                .getAttribute("href")
+                .substring(1);
+
+            marcarActivo(id);
+
+        });
+
+    });
+
+    actualizar();
+
+})();
 </script>
+
 </body>
 </html>

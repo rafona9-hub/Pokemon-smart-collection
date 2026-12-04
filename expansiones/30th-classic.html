@@ -1,1 +1,369 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30th Celebration - Classic Collection</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #121212;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px;
+    background: linear-gradient(135deg, #171717, #49391b, #171717);
+    border-bottom: 1px solid #c5a059;
+}
+
+header small {
+    color: #d9bd69;
+    letter-spacing: 3px;
+}
+
+h1 {
+    color: #e5c66b;
+    margin-bottom: 8px;
+}
+
+h2 {
+    font-weight: normal;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 15px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.stat {
+    background: #1e1e1e;
+    border: 1px solid #665431;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 27px;
+    color: #e5c66b;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    margin: 6px 0;
+    background: #252525;
+    color: white;
+    border: 1px solid #776440;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+#contador {
+    color: #bcbcbc;
+    margin: 18px 0;
+}
+
+#catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 14px;
+}
+
+.carta {
+    background: #1e1e1e;
+    border: 1px solid #50442d;
+    border-radius: 12px;
+    padding: 9px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.carta img {
+    width: 100%;
+    aspect-ratio: 5 / 7;
+    object-fit: contain;
+    border-radius: 8px;
+    cursor: zoom-in;
+}
+
+.carta h3 {
+    font-size: 15px;
+    margin: 10px 0 5px;
+}
+
+.numero {
+    color: #bcbcbc;
+    font-size: 13px;
+}
+
+.rareza {
+    display: block;
+    color: #e5c66b;
+    font-size: 11px;
+    margin: 8px 0;
+}
+
+.boton {
+    display: block;
+    padding: 13px;
+    margin: 15px 0;
+    border: 1px solid #c5a059;
+    color: #e5c66b;
+    border-radius: 10px;
+    text-decoration: none;
+    text-align: center;
+}
+
+dialog {
+    background: #181818;
+    color: white;
+    border: 1px solid #c5a059;
+    border-radius: 15px;
+    width: 92%;
+    max-width: 420px;
+    text-align: center;
+}
+
+dialog::backdrop {
+    background: rgba(0,0,0,0.9);
+}
+
+dialog img {
+    width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+}
+
+button {
+    padding: 12px 25px;
+    background: #e5c66b;
+    color: #171717;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    padding: 30px 15px;
+}
+
+footer a {
+    color: #e5c66b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <small>POKÉMON SMART COLLECTION</small>
+    <h1>30th Celebration</h1>
+    <h2>Classic Collection</h2>
+    <p>16 de septiembre de 2026</p>
+</header>
+
+<main>
+
+<div class="stats">
+    <div class="stat">
+        <strong>30</strong>
+        Cartas
+    </div>
+    <div class="stat">
+        <strong>2026</strong>
+        Lanzamiento
+    </div>
+</div>
+
+<input id="buscar" type="search"
+       placeholder="Buscar Pokémon o número...">
+
+<select id="filtro">
+    <option value="">Todas las rarezas</option>
+</select>
+
+<p id="contador"></p>
+
+<div id="catalogo"></div>
+
+<a class="boton"
+   href="https://tcgquery.com/pokemon/sets/30th-celebration-classic-collection"
+   target="_blank" rel="noopener noreferrer">
+   Consultar precios de mercado
+</a>
+
+<a class="boton" href="../index.html">
+    Regresar al inicio
+</a>
+
+</main>
+
+<dialog id="visor">
+    <h3 id="tituloImagen"></h3>
+    <img id="imagenGrande" alt="">
+    <p>
+        <button id="cerrar">Cerrar</button>
+    </p>
+</dialog>
+
+<footer>
+    Pokémon Smart Collection<br><br>
+    Proyecto artesanal independiente - No oficial<br><br>
+    Datos e imágenes de referencia:
+    <a href="https://pooka.app/list/set/cards/en-me55c/30th%20Celebration%3A%20Classic%20Collection">
+        Pooka
+    </a>
+    <br><br>
+    Las imágenes y marcas pertenecen a sus respectivos titulares.
+</footer>
+
+<script>
+
+const cartas = [
+    ["4", "Charizard", "Rare Holo"],
+    ["5", "Delcatty", "Rare Holo"],
+    ["11", "Metagross", "Rare Holo"],
+    ["11g", "Genesect-EX", "Rare Holo EX"],
+    ["18", "Misty", "Rare Holo"],
+    ["19", "Dark Tyranitar", "Rare"],
+    ["25", "Sneasel", "Rare"],
+    ["33", "Pikachu & Zekrom-GX", "Rare Holo GX"],
+    ["41", "Greninja BREAK", "Rare BREAK"],
+    ["43", "Uxie", "Rare"],
+    ["47", "Crobat G", "Uncommon"],
+    ["50", "Raikou", "Amazing Rare"],
+    ["57", "Buzzwole-GX", "Rare Holo GX"],
+    ["58", "Pikachu", "Common"],
+    ["69", "Erika's Jigglypuff", "Common"],
+    ["85", "Rayquaza-EX", "Rare Holo EX"],
+    ["89", "Solgaleo-GX", "Rare Holo GX"],
+    ["94", "Gengar", "Rare Prime"],
+    ["99", "Darkrai & Cresselia LEGEND", "LEGEND"],
+    ["100", "Darkrai & Cresselia LEGEND", "LEGEND"],
+    ["101", "N", "Rare Ultra"],
+    ["106", "Shining Celebi", "Rare Secret"],
+    ["106m", "M Gardevoir-EX", "Rare Holo EX"],
+    ["106p", "Palkia LV.X", "Rare Holo LV.X"],
+    ["108", "Scizor ex", "Rare Holo ex"],
+    ["114", "Mew VMAX", "Holo Rare VMAX"],
+    ["123", "Arceus VSTAR", "Holo Rare VSTAR"],
+    ["138", "Zacian V", "Holo Rare V"],
+    ["149", "Lugia", "Rare Secret"],
+    ["203", "Magikarp", "Illustration Rare"]
+];
+
+const catalogo = document.getElementById("catalogo");
+const buscar = document.getElementById("buscar");
+const filtro = document.getElementById("filtro");
+const visor = document.getElementById("visor");
+
+function imagen(id) {
+    return "https://cdn.pooka.app/card/en-me55c-" +
+           id + ".png?size=small";
+}
+
+const rarezas = [...new Set(
+    cartas.map(c => c[2])
+)].sort();
+
+rarezas.forEach(rareza => {
+    const opcion = document.createElement("option");
+    opcion.value = rareza;
+    opcion.textContent = rareza;
+    filtro.appendChild(opcion);
+});
+
+function mostrarCartas() {
+
+    const texto = buscar.value.toLowerCase().trim();
+    const rareza = filtro.value;
+
+    catalogo.replaceChildren();
+
+    const resultados = cartas.filter(c => {
+        const coincide =
+            (c[0] + " " + c[1]).toLowerCase().includes(texto);
+
+        return coincide &&
+            (!rareza || c[2] === rareza);
+    });
+
+    document.getElementById("contador").textContent =
+        resultados.length + " de " + cartas.length + " cartas";
+
+    resultados.forEach(c => {
+
+        const [id, nombre, rareza] = c;
+        const numero = parseInt(id, 10);
+
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "carta";
+
+        const foto = document.createElement("img");
+        foto.src = imagen(id);
+        foto.alt = nombre;
+        foto.loading = "lazy";
+
+        foto.addEventListener("click", () => {
+            document.getElementById("tituloImagen").textContent =
+                nombre + " #" + numero;
+
+            const grande = document.getElementById("imagenGrande");
+            grande.src = imagen(id);
+            grande.alt = nombre;
+
+            visor.showModal();
+        });
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = nombre;
+
+        const num = document.createElement("div");
+        num.className = "numero";
+        num.textContent = "#" + numero;
+
+        const tipo = document.createElement("span");
+        tipo.className = "rareza";
+        tipo.textContent = rareza;
+
+        tarjeta.append(foto, titulo, num, tipo);
+        catalogo.appendChild(tarjeta);
+
+    });
+}
+
+buscar.addEventListener("input", mostrarCartas);
+filtro.addEventListener("change", mostrarCartas);
+
+document.getElementById("cerrar")
+    .addEventListener("click", () => visor.close());
+
+mostrarCartas();
+
+</script>
+
+</body>
+</html>
+

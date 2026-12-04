@@ -342,6 +342,102 @@ html {
         font-size: 12px;
     }
 }
+
+    /* Encabezado compacto al hacer scroll */
+
+.texto-marca {
+    display: flex;
+    flex-direction: column;
+}
+
+.titulo-marca {
+    transition: all 0.25s ease;
+}
+
+.submarca {
+    transition: all 0.25s ease;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+}
+
+.nav-icono {
+    font-size: 16px;
+    line-height: 1;
+    display: inline-block;
+    min-width: 16px;
+    text-align: center;
+}
+
+.nav-texto {
+    display: inline-block;
+    transition: opacity 0.2s ease, width 0.2s ease;
+}
+
+.encabezado-fijo {
+    transition: all 0.25s ease;
+}
+
+/* Estado compacto */
+.encabezado-fijo.compacto header {
+    padding: 10px 15px;
+}
+
+.encabezado-fijo.compacto .logo {
+    width: 34px;
+    height: 34px;
+}
+
+.encabezado-fijo.compacto .titulo-marca {
+    font-size: 16px;
+}
+
+.encabezado-fijo.compacto .submarca {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    margin: 0;
+}
+
+.encabezado-fijo.compacto nav {
+    padding: 8px 10px;
+    gap: 8px;
+}
+
+.encabezado-fijo.compacto nav a {
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: transparent;
+}
+
+.encabezado-fijo.compacto .nav-texto {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.encabezado-fijo.compacto .nav-icono {
+    font-size: 18px;
+}
+
+@media (max-width: 600px) {
+    nav {
+        gap: 10px 14px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .encabezado-fijo.compacto nav {
+        justify-content: space-around;
+    }
+}
 </style>
 </head>
 
@@ -350,34 +446,51 @@ html {
 <div class="encabezado-fijo">
 
 <header>
-    <div class="marca">
+<div class="marca">
+    <svg class="logo" viewBox="0 0 48 48"
+         fill="none" stroke="#e5c66b"
+         stroke-width="2">
 
-        <svg class="logo" viewBox="0 0 48 48"
-             fill="none" stroke="#e5c66b"
-             stroke-width="2">
+        <circle cx="24" cy="24" r="21"/>
+        <path d="M4 24 H18 M30 24 H44"/>
+        <circle cx="24" cy="24" r="6"/>
+        <path d="M31 9 Q43 15 40 25"/>
+        <path d="M28 14 Q36 17 35 23"/>
 
-            <circle cx="24" cy="24" r="21"/>
-            <path d="M4 24 H18 M30 24 H44"/>
-            <circle cx="24" cy="24" r="6"/>
-            <path d="M31 9 Q43 15 40 25"/>
-            <path d="M28 14 Q36 17 35 23"/>
+    </svg>
 
-        </svg>
-
-        <div>
-            <strong>SMART COLLECTION</strong>
-            <small>PHYSICAL × DIGITAL</small>
-        </div>
-
+    <div class="texto-marca">
+        <strong class="titulo-marca">SMART COLLECTION</strong>
+        <small class="submarca">PHYSICAL × DIGITAL</small>
     </div>
+</div>
 </header>
 
 <nav>
-    <a href="#inicio">Inicio</a>
-    <a href="#proyecto">Proyecto</a>
-    <a href="#colecciones">Colecciones</a>
-    <a href="#uso">Cómo funciona</a>
-    <a href="#ayuda">Ayuda</a>
+    <a href="#inicio">
+        <span class="nav-icono">⌂</span>
+        <span class="nav-texto">Inicio</span>
+    </a>
+
+    <a href="#proyecto">
+        <span class="nav-icono">◈</span>
+        <span class="nav-texto">Proyecto</span>
+    </a>
+
+    <a href="#colecciones">
+        <span class="nav-icono">◎</span>
+        <span class="nav-texto">Colecciones</span>
+    </a>
+
+    <a href="#uso">
+        <span class="nav-icono">⚙</span>
+        <span class="nav-texto">Cómo funciona</span>
+    </a>
+
+    <a href="#ayuda">
+        <span class="nav-icono">?</span>
+        <span class="nav-texto">Ayuda</span>
+    </a>
 </nav>
 </div>
 <div class="hero">
@@ -847,6 +960,16 @@ on el celular desbloqueado,
     <a href="#inicio">Volver arriba ↑</a>
 
 </footer>
+<script>
+const encabezadoFijo = document.querySelector('.encabezado-fijo');
 
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+        encabezadoFijo.classList.add('compacto');
+    } else {
+        encabezadoFijo.classList.remove('compacto');
+    }
+});
+</script>
 </body>
 </html>

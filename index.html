@@ -7,49 +7,6 @@
 <meta name="theme-color" content="#101014">
 
 <title>Pokémon Smart Collection</title>
-/* Encabezado y menú persistentes */
-
-.encabezado-fijo {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: var(--fondo);
-    box-shadow: 0 4px 15px #0005;
-}
-
-/* Evitar que el encabezado oculte
-   las secciones al navegar */
-
-html {
-    scroll-padding-top: 190px;
-}
-
-/* Optimización para celulares */
-
-@media (max-width: 600px) {
-
-    header {
-        padding: 12px 15px;
-    }
-
-    .logo {
-        width: 36px;
-        height: 36px;
-    }
-
-    .marca strong {
-        font-size: 16px;
-    }
-
-    nav {
-        gap: 10px 16px;
-        padding: 10px;
-    }
-
-    nav a {
-        font-size: 12px;
-    }
-}
 <style>
 
 :root {
@@ -342,11 +299,55 @@ footer a {
     color: var(--dorado);
     text-decoration: none;
 }
+/* Encabezado y menú persistentes */
 
+.encabezado-fijo {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--fondo);
+    box-shadow: 0 4px 15px #0005;
+}
+
+/* Evitar que el encabezado oculte
+   las secciones al navegar */
+
+html {
+    scroll-padding-top: 190px;
+}
+
+/* Optimización para celulares */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 12px 15px;
+    }
+
+    .logo {
+        width: 36px;
+        height: 36px;
+    }
+
+    .marca strong {
+        font-size: 16px;
+    }
+
+    nav {
+        gap: 10px 16px;
+        padding: 10px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+}
 </style>
 </head>
 
 <body id="inicio">
+
+<div class="encabezado-fijo">
 
 <header>
     <div class="marca">
@@ -378,7 +379,7 @@ footer a {
     <a href="#uso">Cómo funciona</a>
     <a href="#ayuda">Ayuda</a>
 </nav>
-
+</div>
 <div class="hero">
 
     <div class="etiqueta">

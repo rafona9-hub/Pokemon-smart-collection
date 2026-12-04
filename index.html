@@ -494,6 +494,45 @@ summary:focus-visible {
     outline-offset: 3px;
 }
 
+/* Correccion de navegacion tactil */
+
+@media (hover: none) {
+
+    nav a:hover:not(.activo) {
+        color: var(--secundario);
+        background: transparent;
+    }
+
+}
+
+nav a.activo {
+    color: var(--dorado);
+    background: #e5c66b12;
+}
+
+/* Ocultar textos en modo compacto */
+
+.encabezado-fijo.compacto .submarca,
+.encabezado-fijo.compacto .nav-texto {
+    display: none;
+}
+
+/* Mantener iconos centrados */
+
+.encabezado-fijo.compacto nav a {
+    gap: 0;
+    min-height: 44px;
+}
+
+.encabezado-fijo.compacto header {
+    padding: 8px 15px;
+}
+
+.encabezado-fijo.compacto .logo {
+    width: 28px;
+    height: 28px;
+}
+    
 </style>
 </head>
 

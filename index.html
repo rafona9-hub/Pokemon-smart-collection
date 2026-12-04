@@ -4,7 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pokémon Smart Collection</title>
+
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             background: #121212;
             color: #ffffff;
@@ -12,9 +17,11 @@
             text-align: center;
             padding: 30px 15px;
         }
+
         h1 {
             color: #e5c66b;
         }
+
         .card {
             max-width: 450px;
             margin: auto;
@@ -23,9 +30,38 @@
             border-radius: 20px;
             padding: 25px;
         }
+
         .status {
             color: #69d391;
         }
+
+        .boton {
+            display: block;
+            background: #e5c66b;
+            color: #171717;
+            padding: 16px 12px;
+            margin-top: 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .boton:hover {
+            background: #f5dc91;
+        }
+
+        .boton:active {
+            transform: scale(0.97);
+        }
+
+        .descripcion {
+            font-size: 12px;
+            color: #bcbcbc;
+            margin-top: 10px;
+        }
+
         footer {
             margin-top: 30px;
             color: #999;
@@ -33,18 +69,41 @@
         }
     </style>
 </head>
+
 <body>
+
     <div class="card">
+
         <h1>Pokémon Smart Collection</h1>
+
         <h2>30th Celebration</h2>
+
         <p>Classic Collection</p>
+
         <p>PIN: P30-CC-0001</p>
+
         <hr>
-        <p class="status">NFC conectado correctamente</p>
+
+        <p class="status">
+            Colección digital disponible
+        </p>
+
         <p>Bienvenido a tu colección digital.</p>
+
+        <a class="boton"
+           href="expansiones/30th-classic.html">
+            Consultar catálogo de cartas
+        </a>
+
+        <p class="descripcion">
+            Explora las 30 cartas de Classic Collection
+        </p>
+
     </div>
+
     <footer>
         Proyecto artesanal independiente - No oficial
     </footer>
+
 </body>
 </html>

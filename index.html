@@ -10,6 +10,8 @@
 
 <style>
 
+/* VARIABLES GENERALES */
+
 :root {
     --fondo: #101014;
     --tarjeta: #1b1b21;
@@ -25,8 +27,8 @@
 }
 
 html {
-    scroll-behavior: smooth;
     scroll-padding-top: calc(var(--altura-menu) + 12px);
+    overflow-anchor: none;
 }
 
 body {
@@ -37,9 +39,7 @@ body {
     line-height: 1.6;
 }
 
-/* =================================
-   ENCABEZADO PERSISTENTE
-================================= */
+/* ENCABEZADO PERSISTENTE */
 
 .encabezado-fijo {
     position: sticky;
@@ -53,7 +53,6 @@ header {
     padding: 18px;
     border-bottom: 1px solid var(--borde);
     background: #141418;
-    transition: padding 0.25s ease;
 }
 
 .marca {
@@ -68,7 +67,6 @@ header {
     width: 46px;
     height: 46px;
     flex-shrink: 0;
-    transition: width 0.25s, height 0.25s;
 }
 
 .texto-marca {
@@ -87,14 +85,9 @@ header {
     color: var(--secundario);
     font-size: 10px;
     letter-spacing: 3px;
-    max-height: 24px;
-    overflow: hidden;
-    transition: opacity 0.2s, max-height 0.25s;
 }
 
-/* =================================
-   MENU DE NAVEGACION
-================================= */
+/* MENU DE NAVEGACION */
 
 nav {
     display: flex;
@@ -116,10 +109,12 @@ nav a {
     min-height: 48px;
     padding: 6px 12px;
     color: var(--secundario);
+    background: transparent;
     text-decoration: none;
     font-size: 12px;
     border-radius: 8px;
     transition: background 0.2s, color 0.2s;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .nav-icono {
@@ -135,28 +130,42 @@ nav a {
 
 .nav-texto {
     white-space: nowrap;
-    max-height: 24px;
-    overflow: hidden;
-    transition: opacity 0.2s, max-height 0.25s;
 }
 
-nav a:hover,
+/* APARTADO ACTIVO */
+
 nav a.activo {
     color: var(--dorado);
-    background: #e5c66b12;
+    background: #e5c66b15;
 }
 
-/* =================================
-   MODO COMPACTO
-================================= */
+@media (hover: hover) and (pointer: fine) {
+
+    nav a:hover {
+        color: var(--dorado);
+        background: #e5c66b0b;
+    }
+
+}
+
+@media (hover: none) {
+
+    nav a:not(.activo):hover {
+        color: var(--secundario);
+        background: transparent;
+    }
+
+}
+
+/* MODO COMPACTO */
 
 .encabezado-fijo.compacto header {
-    padding: 8px 15px;
+    padding: 7px 15px;
 }
 
 .encabezado-fijo.compacto .logo {
-    width: 28px;
-    height: 28px;
+    width: 27px;
+    height: 27px;
 }
 
 .encabezado-fijo.compacto .marca {
@@ -168,14 +177,16 @@ nav a.activo {
 }
 
 .encabezado-fijo.compacto .submarca {
-    opacity: 0;
-    max-height: 0;
-    margin: 0;
+    display: none;
+}
+
+.encabezado-fijo.compacto .nav-texto {
+    display: none;
 }
 
 .encabezado-fijo.compacto nav {
     padding: 3px 10px;
-    gap: 12px;
+    gap: 10px;
 }
 
 .encabezado-fijo.compacto nav a {
@@ -184,19 +195,12 @@ nav a.activo {
     gap: 0;
 }
 
-.encabezado-fijo.compacto .nav-texto {
-    opacity: 0;
-    max-height: 0;
-}
-
 .encabezado-fijo.compacto .nav-icono {
     width: 22px;
     height: 22px;
 }
 
-/* =================================
-   PRESENTACION PRINCIPAL
-================================= */
+/* PRESENTACION PRINCIPAL */
 
 .hero {
     text-align: center;
@@ -269,14 +273,12 @@ h2 {
     margin-bottom: 30px;
 }
 
-/* =================================
-   TARJETAS Y COLECCIONES
-================================= */
+/* TARJETAS */
 
 .grid {
     display: grid;
     grid-template-columns: repeat(
-        auto-fit, minmax(230px, 1fr)
+        auto-fit, minmax(min(230px, 100%), 1fr)
     );
     gap: 16px;
 }
@@ -308,6 +310,8 @@ h2 {
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+
+/* COLECCIONES */
 
 .coleccion {
     text-align: center;
@@ -358,9 +362,7 @@ h2 {
     color: #8bd5a4;
 }
 
-/* =================================
-   INSTRUCCIONES NFC
-================================= */
+/* INSTRUCCIONES NFC */
 
 .paso {
     display: flex;
@@ -391,9 +393,7 @@ h2 {
     font-size: 14px;
 }
 
-/* =================================
-   PREGUNTAS FRECUENTES
-================================= */
+/* PREGUNTAS FRECUENTES */
 
 details {
     background: var(--tarjeta);
@@ -413,9 +413,7 @@ details p {
     font-size: 14px;
 }
 
-/* =================================
-   PIE DE PAGINA
-================================= */
+/* PIE DE PAGINA */
 
 footer {
     border-top: 1px solid var(--borde);
@@ -434,9 +432,7 @@ footer a {
     text-decoration: none;
 }
 
-/* =================================
-   OPTIMIZACION PARA CELULARES
-================================= */
+/* OPTIMIZACION PARA CELULARES */
 
 @media (max-width: 600px) {
 
@@ -460,32 +456,39 @@ footer a {
     }
 
     nav a {
-        padding: 5px 4px;
+        padding: 5px 3px;
         font-size: 10px;
     }
 
     .encabezado-fijo.compacto nav {
         justify-content: space-around;
-        gap: 4px;
+        gap: 2px;
     }
 
     .encabezado-fijo.compacto nav a {
-        padding: 8px 12px;
+        padding: 8px 10px;
     }
 
     .hero {
         padding: 55px 20px;
     }
+
+}
+
+@media (max-width: 340px) {
+
+    nav a {
+        font-size: 9px;
+    }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
 
     * {
         transition: none !important;
     }
+
 }
 
 a:focus-visible,
@@ -494,59 +497,23 @@ summary:focus-visible {
     outline-offset: 3px;
 }
 
-/* Correccion de navegacion tactil */
-
-@media (hover: none) {
-
-    nav a:hover:not(.activo) {
-        color: var(--secundario);
-        background: transparent;
-    }
-
-}
-
-nav a.activo {
-    color: var(--dorado);
-    background: #e5c66b12;
-}
-
-/* Ocultar textos en modo compacto */
-
-.encabezado-fijo.compacto .submarca,
-.encabezado-fijo.compacto .nav-texto {
-    display: none;
-}
-
-/* Mantener iconos centrados */
-
-.encabezado-fijo.compacto nav a {
-    gap: 0;
-    min-height: 44px;
-}
-
-.encabezado-fijo.compacto header {
-    padding: 8px 15px;
-}
-
-.encabezado-fijo.compacto .logo {
-    width: 28px;
-    height: 28px;
-}
-    
 </style>
 </head>
 
-<body id="inicio">
+<body>
 
-<!-- ENCABEZADO Y MENU FIJOS -->
+<!-- ENCABEZADO -->
 
 <div class="encabezado-fijo" id="encabezado">
 
 <header>
+
     <div class="marca">
 
-        <svg class="logo" viewBox="0 0 48 48"
-             fill="none" stroke="#e5c66b"
+        <svg class="logo"
+             viewBox="0 0 48 48"
+             fill="none"
+             stroke="#e5c66b"
              stroke-width="2"
              aria-hidden="true">
 
@@ -559,97 +526,126 @@ nav a.activo {
         </svg>
 
         <div class="texto-marca">
+
             <strong>SMART COLLECTION</strong>
+
             <small class="submarca">
                 PHYSICAL × DIGITAL
             </small>
+
         </div>
 
     </div>
+
 </header>
 
-<nav aria-label="Navegación principal">
+<!-- MENU -->
+
+<nav id="menu" aria-label="Navegación principal">
 
     <a href="#inicio"
        class="activo"
+       aria-current="location"
        aria-label="Inicio"
        title="Inicio">
 
-        <svg class="nav-icono" viewBox="0 0 24 24"
+        <svg class="nav-icono"
+             viewBox="0 0 24 24"
              aria-hidden="true">
+
             <path d="m3 10 9-7 9 7"/>
             <path d="M5 9v12h14V9"/>
             <path d="M9 21v-8h6v8"/>
+
         </svg>
 
         <span class="nav-texto">Inicio</span>
+
     </a>
 
     <a href="#proyecto"
        aria-label="Proyecto"
        title="Proyecto">
 
-        <svg class="nav-icono" viewBox="0 0 24 24"
+        <svg class="nav-icono"
+             viewBox="0 0 24 24"
              aria-hidden="true">
+
             <path d="M6 3h12l4 6-10 12L2 9z"/>
             <path d="M2 9h20M9 3 7 9l5 12 5-12-2-6"/>
+
         </svg>
 
         <span class="nav-texto">Proyecto</span>
+
     </a>
 
     <a href="#colecciones"
        aria-label="Colecciones"
        title="Colecciones">
 
-        <svg class="nav-icono" viewBox="0 0 24 24"
+        <svg class="nav-icono"
+             viewBox="0 0 24 24"
              aria-hidden="true">
+
             <path d="m12 2 10 5-10 5L2 7z"/>
             <path d="m2 12 10 5 10-5"/>
             <path d="m2 17 10 5 10-5"/>
+
         </svg>
 
         <span class="nav-texto">Colecciones</span>
+
     </a>
 
     <a href="#uso"
        aria-label="Cómo funciona"
        title="Cómo funciona">
 
-        <svg class="nav-icono" viewBox="0 0 24 24"
+        <svg class="nav-icono"
+             viewBox="0 0 24 24"
              aria-hidden="true">
+
             <path d="M4 8V5a1 1 0 0 1 1-1h3"/>
             <path d="M16 4h3a1 1 0 0 1 1 1v3"/>
             <path d="M20 16v3a1 1 0 0 1-1 1h-3"/>
             <path d="M8 20H5a1 1 0 0 1-1-1v-3"/>
             <path d="M3 12h18"/>
+
         </svg>
 
         <span class="nav-texto">Cómo funciona</span>
+
     </a>
 
     <a href="#ayuda"
        aria-label="Ayuda"
        title="Ayuda">
 
-        <svg class="nav-icono" viewBox="0 0 24 24"
+        <svg class="nav-icono"
+             viewBox="0 0 24 24"
              aria-hidden="true">
+
             <circle cx="12" cy="12" r="9"/>
+
             <path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8
                      C12.5 12 12 12.3 12 14"/>
+
             <path d="M12 17h.01"/>
+
         </svg>
 
         <span class="nav-texto">Ayuda</span>
+
     </a>
 
 </nav>
 
 </div>
 
-<!-- PRESENTACION PRINCIPAL -->
+<!-- INICIO -->
 
-<div class="hero">
+<div class="hero" id="inicio">
 
     <div class="etiqueta">
         Una nueva forma de coleccionar
@@ -676,7 +672,7 @@ nav a.activo {
 
 <main>
 
-<!-- EL PROYECTO -->
+<!-- PROYECTO -->
 
 <section id="proyecto">
 
@@ -691,13 +687,16 @@ nav a.activo {
 
         <article class="tarjeta">
 
-            <svg class="icono" viewBox="0 0 24 24"
+            <svg class="icono"
+                 viewBox="0 0 24 24"
                  aria-hidden="true">
+
                 <circle cx="12" cy="12" r="2"/>
                 <path d="M8 8a6 6 0 0 0 0 8"/>
                 <path d="M16 8a6 6 0 0 1 0 8"/>
                 <path d="M5 5a10 10 0 0 0 0 14"/>
                 <path d="M19 5a10 10 0 0 1 0 14"/>
+
             </svg>
 
             <h3>Tecnología NFC</h3>
@@ -712,11 +711,14 @@ nav a.activo {
 
         <article class="tarjeta">
 
-            <svg class="icono" viewBox="0 0 24 24"
+            <svg class="icono"
+                 viewBox="0 0 24 24"
                  aria-hidden="true">
+
                 <path d="m12 2 10 5-10 5L2 7z"/>
                 <path d="m2 12 10 5 10-5"/>
                 <path d="m2 17 10 5 10-5"/>
+
             </svg>
 
             <h3>Colecciones temáticas</h3>
@@ -731,12 +733,15 @@ nav a.activo {
 
         <article class="tarjeta">
 
-            <svg class="icono" viewBox="0 0 24 24"
+            <svg class="icono"
+                 viewBox="0 0 24 24"
                  aria-hidden="true">
+
                 <path d="M4 11a8 8 0 0 1 13-6l3 3"/>
                 <path d="M20 3v5h-5"/>
                 <path d="M20 13a8 8 0 0 1-13 6l-3-3"/>
                 <path d="M4 21v-5h5"/>
+
             </svg>
 
             <h3>Fabricación artesanal</h3>
@@ -751,11 +756,15 @@ nav a.activo {
 
         <article class="tarjeta">
 
-            <svg class="icono" viewBox="0 0 24 24"
+            <svg class="icono"
+                 viewBox="0 0 24 24"
                  aria-hidden="true">
-                <rect x="6" y="2" width="12"
-                      height="20" rx="3"/>
+
+                <rect x="6" y="2"
+                      width="12" height="20" rx="3"/>
+
                 <path d="M10 18h4"/>
+
             </svg>
 
             <h3>Sin aplicaciones adicionales</h3>
@@ -798,6 +807,7 @@ nav a.activo {
             </div>
 
             <h3>30th Celebration</h3>
+
             <p>Classic Collection</p>
 
             <span class="estado disponible">
@@ -819,6 +829,7 @@ nav a.activo {
             </div>
 
             <h3>Pitch Black</h3>
+
             <p>Colección temática</p>
 
             <span class="estado">
@@ -840,6 +851,7 @@ nav a.activo {
             </div>
 
             <h3>Perfect Order</h3>
+
             <p>Colección temática</p>
 
             <span class="estado">
@@ -861,6 +873,7 @@ nav a.activo {
             </div>
 
             <h3>Delta Reign</h3>
+
             <p>Colección temática</p>
 
             <span class="estado">
@@ -873,7 +886,7 @@ nav a.activo {
 
 </section>
 
-<!-- INSTRUCCIONES DE USO -->
+<!-- COMO FUNCIONA -->
 
 <section id="uso">
 
@@ -882,109 +895,147 @@ nav a.activo {
     <div class="tarjeta">
 
         <div class="paso">
+
             <div class="numero">1</div>
+
             <div>
+
                 <h3>Activa el NFC</h3>
+
                 <p>
                     Comprueba que tu teléfono sea
                     compatible y activa la función
                     NFC si es necesario.
                 </p>
+
             </div>
+
         </div>
 
         <div class="paso">
+
             <div class="numero">2</div>
+
             <div>
+
                 <h3>Acerca el pin</h3>
+
                 <p>
                     Con el celular desbloqueado,
                     acerca la etiqueta del pin
                     a la zona de lectura NFC.
                 </p>
+
             </div>
+
         </div>
 
         <div class="paso">
+
             <div class="numero">3</div>
+
             <div>
+
                 <h3>Abre la colección</h3>
+
                 <p>
                     Selecciona la notificación
                     o enlace que aparezca
                     en tu dispositivo.
                 </p>
+
             </div>
+
         </div>
 
         <div class="paso">
+
             <div class="numero">4</div>
+
             <div>
+
                 <h3>Explora</h3>
+
                 <p>
                     Consulta el catálogo y las
                     funciones disponibles para
                     tu expansión.
                 </p>
+
             </div>
+
         </div>
 
     </div>
 
 </section>
 
-<!-- PREGUNTAS FRECUENTES -->
+<!-- AYUDA -->
 
 <section id="ayuda">
 
     <h2>Preguntas frecuentes</h2>
 
     <details>
+
         <summary>
             ¿Necesito instalar una aplicación?
         </summary>
+
         <p>
             No. Un celular compatible con lectura
             de enlaces NFC puede abrir el contenido
             directamente en su navegador.
         </p>
+
     </details>
 
     <details>
+
         <summary>
             ¿El pin necesita batería?
         </summary>
+
         <p>
             No. Las etiquetas NFC son pasivas
             y reciben energía durante la lectura
             realizada por el celular.
         </p>
+
     </details>
 
     <details>
+
         <summary>
             ¿Necesito conexión a internet?
         </summary>
+
         <p>
             Sí. El contenido digital está alojado
             en una plataforma web.
         </p>
+
     </details>
 
     <details>
+
         <summary>
             ¿Todos los pines muestran lo mismo?
         </summary>
+
         <p>
             No. Cada expansión cuenta con su
             propio catálogo y contenido asociado.
         </p>
+
     </details>
 
     <details>
+
         <summary>
             ¿Qué hago si mi celular no lee el pin?
         </summary>
+
         <p>
             Comprueba que el NFC esté activado,
             desbloquea el teléfono, retira fundas
@@ -992,22 +1043,28 @@ nav a.activo {
             acercar el pin a diferentes zonas
             de la parte posterior del celular.
         </p>
+
     </details>
 
     <details>
+
         <summary>
             ¿Es un producto oficial de Pokémon?
         </summary>
+
         <p>
             No. Smart Collection es un proyecto
             artesanal independiente, sin afiliación
             oficial con The Pokémon Company.
         </p>
+
     </details>
 
 </section>
 
 </main>
+
+<!-- PIE DE PAGINA -->
 
 <footer>
 
@@ -1025,545 +1082,43 @@ nav a.activo {
         a sus respectivos titulares.
     </p>
 
-    <p>2026 · Versión 2.2</p>
+    <p>2026 · Versión 2.6</p>
 
     <a href="#inicio">Volver arriba ↑</a>
 
 </footer>
 
-<!-- =================================
-     FUNCIONES INTERACTIVAS
-================================== -->
+<!-- JAVASCRIPT UNICO -->
 
 <script>
 
-const encabezado =
-    document.getElementById("encabezado");
-
-const enlaces =
-    [...document.querySelectorAll("nav a")];
-
-const secciones =
-    [...document.querySelectorAll("main section")];
-   </p>
-
-    <div class="grid">
-
-        <article class="tarjeta coleccion">
-
-            <div class="pin"
-                 style="--acento:#e5c66b;
-                        --brillo:#78602b;">
-
-                <strong>30th</strong>
-                <span>CLASSIC</span>
-                <small>SMART PIN</small>
-
-            </div>
-
-            <h3>30th Celebration</h3>
-            <p>Classic Collection</p>
-
-            <span class="estado disponible">
-                Prototipo funcional
-            </span>
-
-        </article>
-
-        <article class="tarjeta coleccion">
-
-            <div class="pin"
-                 style="--acento:#bd9ae9;
-                        --brillo:#513174;">
-
-                <strong>PITCH</strong>
-                <span>BLACK</span>
-                <small>SMART PIN</small>
-
-            </div>
-
-            <h3>Pitch Black</h3>
-            <p>Colección temática</p>
-
-            <span class="estado">
-                Próximamente
-            </span>
-
-        </article>
-
-        <article class="tarjeta coleccion">
-
-            <div class="pin"
-                 style="--acento:#87d5b9;
-                        --brillo:#285d50;">
-
-                <strong>PERFECT</strong>
-                <span>ORDER</span>
-                <small>SMART PIN</small>
-
-            </div>
-
-            <h3>Perfect Order</h3>
-            <p>Colección temática</p>
-
-            <span class="estado">
-                Próximamente
-            </span>
-
-        </article>
-
-        <article class="tarjeta coleccion">
-
-            <div class="pin"
-                 style="--acento:#f0a16c;
-                        --brillo:#76372b;">
-
-                <strong>DELTA</strong>
-                <span>REIGN</span>
-                <small>SMART PIN</small>
-
-            </div>
-
-            <h3>Delta Reign</h3>
-            <p>Colección temática</p>
-
-            <span class="estado">
-                Próximamente
-            </span>
-
-        </article>
-
-    </div>
-
-</section>
-
-<section id="uso">
-
-    <h2>Cómo utilizar tu Smart Pin</h2>
-
-    <div class="tarjeta">
-
-        <div class="paso">
-            <div class="numero">1</div>
-            <div>
-                <h3>Activa el NFC</h3>
-                <p>
-                    Comprueba que tu teléfono sea
-                    compatible y activa la función
-                    NFC si es necesario.
-                </p>
-            </div>
-        </div>
-
-        <div class="paso">
-            <div class="numero">2</div>
-            <div>
-                <h3>Acerca el pin</h3>
-                <p>
-                    Con el celular desbloqueado,
-                    acerca la etiqueta del pin
-                    a la zona de lectura NFC.
-                </p>
-            </div>
-        </div>
-
-        <div class="paso">
-            <div class="numero">3</div>
-            <div>
-                <h3>Abre la colección</h3>
-                <p>
-                    Selecciona la notificación
-                    o enlace que aparezca
-                    en tu dispositivo.
-                </p>
-            </div>
-        </div>
-
-        <div class="paso">
-            <div class="numero">4</div>
-            <div>
-                <h3>Explora</h3>
-                <p>
-                    Consulta el catálogo y las
-                    funciones disponibles para
-                    tu expansión.
-                </p>
-            </div>
-        </div>
-
-    </div>
-
-</section>
-
-<section id="ayuda">
-
-    <h2>Preguntas frecuentes</h2>
-
-    <details>
-        <summary>
-            ¿Necesito instalar una aplicación?
-        </summary>
-        <p>
-            No. Un celular compatible con lectura
-            de enlaces NFC puede abrir el contenido
-            directamente en su navegador.
-        </p>
-    </details>
-
-    <details>
-        <summary>
-            ¿El pin necesita batería?
-        </summary>
-        <p>
-            No. Las etiquetas NFC son pasivas
-            y reciben energía durante la lectura
-            realizada por el celular.
-        </p>
-    </details>
-
-    <details>
-        <summary>
-            ¿Necesito conexión a internet?
-        </summary>
-        <p>
-            Sí. El contenido digital está alojado
-            en una plataforma web.
-        </p>
-    </details>
-
-    <details>
-        <summary>
-            ¿Todos los pines muestran lo mismo?
-        </summary>
-        <p>
-            No. Cada expansión cuenta con su
-            propio catálogo y contenido asociado.
-        </p>
-    </details>
-
-    <details>
-        <summary>
-            ¿Qué hago si mi celular no lee el pin?
-        </summary>
-        <p>
-            Comprueba que el NFC esté activado,
-            desbloquea el teléfono, retira fundas
-            metálicas si las utilizas e intenta
-            acercar el pin a diferentes zonas
-            de la parte posterior del celular.
-        </p>
-    </details>
-
-    <details>
-        <summary>
-            ¿Es un producto oficial de Pokémon?
-        </summary>
-        <p>
-            No. Smart Collection es un proyecto
-            artesanal independiente, sin afiliación
-            oficial con The Pokémon Company.
-        </p>
-    </details>
-
-</section>
-
-</main>
-
-<footer>
-
-    <strong>SMART COLLECTION</strong>
-
-    <p>Physical × Digital</p>
-
-    <p>
-        Proyecto artesanal independiente.
-        Producto no oficial.
-    </p>
-
-    <p>
-        Pokémon y sus marcas pertenecen
-        a sus respectivos titulares.
-    </p>
-
-    <p>2026 · Versión 2.0</p>
-
-    <a href="#inicio">Volver arriba ↑</a>
-
-</footer>
-
-</body>
-</html>
-on el celular desbloqueado,
-                    acerca la etiqueta del pin
-                    a la zona de lectura NFC.
-                </p>
-            </div>
-        </div>
-
-        <div class="paso">
-            <div class="numero">3</div>
-            <div>
-                <h3>Abre la colección</h3>
-                <p>
-                    Selecciona la notificación
-                    o enlace que aparezca
-                    en tu dispositivo.
-                </p>
-            </div>
-        </div>
-
-        <div class="paso">
-            <div class="numero">4</div>
-            <div>
-                <h3>Explora</h3>
-                <p>
-                    Consulta el catálogo y las
-                    funciones disponibles para
-                    tu expansión.
-                </p>
-            </div>
-        </div>
-
-    </div>
-
-</section>
-
-<section id="ayuda">
-
-    <h2>Preguntas frecuentes</h2>
-
-    <details>
-        <summary>
-            ¿Necesito instalar una aplicación?
-        </summary>
-        <p>
-            No. Un celular compatible con lectura
-            de enlaces NFC puede abrir el contenido
-            directamente en su navegador.
-        </p>
-    </details>
-
-    <details>
-        <summary>
-            ¿El pin necesita batería?
-        </summary>
-        <p>
-            No. Las etiquetas NFC son pasivas
-            y reciben energía durante la lectura
-            realizada por el celular.
-        </p>
-    </details>
-
-    <details>
-        <summary>
-            ¿Necesito conexión a internet?
-        </summary>
-        <p>
-            Sí. El contenido digital está alojado
-            en una plataforma web.
-        </p>
-    </details>
-
-    <details>
-        <summary>
-            ¿Todos los pines muestran lo mismo?
-        </summary>
-        <p>
-            No. Cada expansión cuenta con su
-            propio catálogo y contenido asociado.
-        </p>
-    </details>
-
-    <details>
-        <summary>
-            ¿Qué hago si mi celular no lee el pin?
-        </summary>
-        <p>
-            Comprueba que el NFC esté activado,
-            desbloquea el teléfono, retira fundas
-            metálicas si las utilizas e intenta
-            acercar el pin a diferentes zonas
-            de la parte posterior del celular.
-        </p>
-    </details>
-
-    <details>
-        <summary>
-            ¿Es un producto oficial de Pokémon?
-        </summary>
-        <p>
-            No. Smart Collection es un proyecto
-            artesanal independiente, sin afiliación
-            oficial con The Pokémon Company.
-        </p>
-    </details>
-
-</section>
-
-</main>
-
-<footer>
-
-    <strong>SMART COLLECTION</strong>
-
-    <p>Physical × Digital</p>
-
-    <p>
-        Proyecto artesanal independiente.
-        Producto no oficial.
-    </p>
-
-    <p>
-        Pokémon y sus marcas pertenecen
-        a sus respectivos titulares.
-    </p>
-
-    <p>2026 · Versión 2.0</p>
-
-    <a href="#inicio">Volver arriba ↑</a>
-
-</footer>
-
-<script>
 (function () {
 
     "use strict";
 
     const encabezado =
-        document.querySelector(".encabezado-fijo");
+        document.getElementById("encabezado");
+
+    const menu =
+        document.getElementById("menu");
 
     const enlaces =
-        document.querySelectorAll("nav a");
+        Array.from(menu.querySelectorAll("a"));
 
-    const secciones =
-        document.querySelectorAll("main section");
+    const secciones = [
+        "inicio",
+        "proyecto",
+        "colecciones",
+        "uso",
+        "ayuda"
+    ];
 
-    if (!encabezado) return;
+    let pendiente = false;
 
-    function marcarActivo(id) {
+    /* POSICION DEL DESPLAZAMIENTO */
 
-        enlaces.forEach(function (enlace) {
+    function obtenerScroll() {
 
-            const activo =
-                enlace.getAttribute("href") === "#" + id;
-
-            enlace.classList.toggle("activo", activo);
-
-            if (activo) {
-                enlace.setAttribute(
-                    "aria-current", "location"
-                );
-            } else {
-                enlace.removeAttribute("aria-current");
-            }
-
-        });
-
-    }
-
-    function actualizar() {
-
-        const y = Math.max(
+        return Math.max(
             window.scrollY || 0,
-            document.documentElement.scrollTop || 0
-        );
-
-        // Encabezado compacto
-
-        if (y > 100) {
-
-            encabezado.classList.add("compacto");
-
-        } else if (y < 20) {
-
-            encabezado.classList.remove("compacto");
-
-        }
-
-        // Ajustar espacio del encabezado
-
-        const altura = encabezado.offsetHeight;
-
-        document.documentElement.style.setProperty(
-            "--altura-menu",
-            altura + "px"
-        );
-
-        // Detectar seccion visible
-
-        let activa = "inicio";
-
-        secciones.forEach(function (seccion) {
-
-            if (
-                seccion.getBoundingClientRect().top
-                <= altura + 80
-            ) {
-                activa = seccion.id;
-            }
-
-        });
-
-        // Detectar final de pagina
-
-        if (
-            y > 100 &&
-            y + window.innerHeight >=
-            document.documentElement.scrollHeight - 10
-        ) {
-            activa = "ayuda";
-        }
-
-        marcarActivo(activa);
-
-    }
-
-    // Actualizar durante el desplazamiento
-
-    window.addEventListener(
-        "scroll", actualizar,
-        { passive: true }
-    );
-
-    window.addEventListener(
-        "resize", actualizar
-    );
-
-    window.addEventListener(
-        "pageshow", actualizar
-    );
-
-    // Detectar cambios de altura
-
-    if ("ResizeObserver" in window) {
-
-        const observador =
-            new ResizeObserver(actualizar);
-
-        observador.observe(encabezado);
-
-    }
-
-    // Actualizar al seleccionar un apartado
-
-    enlaces.forEach(function (enlace) {
-
-        enlace.addEventListener("click", function () {
-
-            const id = enlace
-                .getAttribute("href")
-                .substring(1);
-
-            marcarActivo(id);
-
-        });
-
-    });
-
-    actualizar();
-
-})();
-</script>
-
-</body>
-</html>
+            document.docum

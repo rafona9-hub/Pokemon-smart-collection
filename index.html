@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>Pokémon Smart Collection</title>
+<style>
+:root{--fondo:#101014;--tarjeta:#1b1b21;--dorado:#e5c66b;--borde:#50442d;--texto:#f5f5f5;--secundario:#b8b8c0;--altura-menu:150px}
+*{box-sizing:border-box}html{scroll-padding-top:calc(var(--altura-menu) + 12px);overflow-anchor:none}body{margin:0;background:var(--fondo);color:var(--texto);font-family:Arial,sans-serif;line-height:1.6}
+.encabezado-fijo{position:sticky;top:0;z-index:1000;background:var(--fondo);box-shadow:0 4px 15px #0005}header{padding:18px;border-bottom:1px solid var(--borde);background:#141418}.marca{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px}.logo{width:46px;height:46px;flex-shrink:0}.texto-marca{display:flex;flex-direction:column}.marca strong{color:var(--dorado);font-size:18px;letter-spacing:1px}.marca small{color:var(--secundario);font-size:10px;letter-spacing:3px}
+nav{display:flex;justify-content:center;align-items:center;gap:12px;padding:8px 12px;background:#141418;border-bottom:1px solid #292929}nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:48px;padding:6px 12px;color:var(--secundario);text-decoration:none;font-size:12px;border-radius:8px;transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent}.nav-icono{width:21px;height:21px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.nav-texto{white-space:nowrap}nav a.activo{color:var(--dorado);background:#e5c66b15}@media(hover:hover) and (pointer:fine){nav a:hover:not(.activo){background:#ffffff0a}}
+.compacto header{padding:7px 15px}.compacto .logo{width:27px;height:27px}.compacto .marca{gap:10px}.compacto .marca strong{font-size:14px}.compacto .submarca,.compacto .nav-texto{display:none}.compacto nav{padding:3px 10px;gap:10px}.compacto nav a{min-height:44px;padding:8px 14px;gap:0}.compacto .nav-icono{width:22px;height:22px}
+.hero{text-align:center;padding:65px 20px;background:radial-gradient(ellipse at top,#3b301c,#101014 70%)}.etiqueta{color:var(--dorado);font-size:11px;letter-spacing:3px;text-transform:uppercase}h1{font-size:clamp(32px,7vw,60px);line-height:1.15;margin:20px 0}h1 span{color:var(--dorado)}.hero p{color:var(--secundario);max-width:620px;margin:20px auto}.boton{display:inline-block;background:var(--dorado);color:#141414;padding:14px 25px;border-radius:10px;text-decoration:none;font-weight:bold;margin:15px 0}.boton:hover{background:#f6dfa0}
+main{max-width:1100px;margin:auto;padding:15px}section{padding:35px 0}h2{color:var(--dorado);text-align:center;font-size:27px}.subtitulo{color:var(--secundario);text-align:center;margin-bottom:30px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px}.tarjeta{background:var(--tarjeta);border:1px solid var(--borde);border-radius:16px;padding:22px}.tarjeta h3{margin:10px 0}.tarjeta p{color:var(--secundario);font-size:14px;margin-bottom:0}.icono{width:30px;height:30px;color:var(--dorado);stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.coleccion{text-align:center}.pin{width:130px;height:130px;border-radius:50%;margin:12px auto 20px;display:flex;justify-content:center;align-items:center;flex-direction:column;border:3px solid var(--acento);background:radial-gradient(circle at 30% 20%,var(--brillo),#151515 80%);color:var(--acento);box-shadow:0 8px 20px #0008;line-height:1.3}.pin strong{font-size:20px}.pin small{font-size:10px;letter-spacing:2px;margin-top:8px}.estado{display:inline-block;border:1px solid #555;border-radius:20px;padding:5px 13px;font-size:11px;color:var(--secundario);margin-top:15px}.disponible{border-color:#4a795d;color:#8bd5a4}
+.paso{display:flex;gap:16px;margin:15px 0;align-items:flex-start}.numero{min-width:38px;height:38px;border-radius:50%;border:1px solid var(--dorado);color:var(--dorado);display:grid;place-items:center;font-weight:bold}.paso h3{margin:0 0 5px;font-size:16px}.paso p{margin:0;color:var(--secundario);font-size:14px}details{background:var(--tarjeta);border:1px solid #383838;border-radius:10px;padding:16px;margin:10px 0}summary{cursor:pointer;font-weight:bold}details p{color:var(--secundario);font-size:14px}footer{border-top:1px solid var(--borde);text-align:center;padding:35px 20px;color:var(--secundario);font-size:12px}footer strong,footer a{color:var(--dorado)}footer a{text-decoration:none}
+@media(max-width:600px){header{padding:12px 15px}.logo{width:36px;height:36px}.marca strong{font-size:16px}nav{justify-content:space-around;gap:2px;padding:6px 4px}nav a{padding:5px 3px;font-size:10px}.compacto nav{justify-content:space-around;gap:2px}.compacto nav a{padding:8px 10px}.hero{padding:55px 20px}}@media(max-width:340px){nav a{font-size:9px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}a:focus-visible,summary:focus-visible{outline:2px solid var(--dorado);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="encabezado-fijo" id="encabezado">
+<header><div class="marca"><svg class="logo" viewBox="0 0 48 48" fill="none" stroke="#e5c66b" stroke-width="2" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M4 24 H18 M30 24 H44"/><circle cx="24" cy="24" r="6"/><path d="M31 9 Q43 15 40 25 M28 14 Q36 17 35 23"/></svg><div class="texto-marca"><strong>SMART COLLECTION</strong><small class="submarca">PHYSICAL × DIGITAL</small></div></div></header>
+<nav id="menu" aria-label="Navegación principal">
+<a href="#inicio" class="activo" aria-current="location" aria-label="Inicio" title="Inicio"><svg class="nav-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"/></svg><span class="nav-texto">Inicio</span></a>
+<a href="#proyecto" aria-label="Proyecto" title="Proyecto"><svg class="nav-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9zM2 9h20M9 3 7 9l5 12 5-12-2-6"/></svg><span class="nav-texto">Proyecto</span></a>
+<a href="#colecciones" aria-label="Colecciones" title="Colecciones"><svg class="nav-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span class="nav-texto">Colecciones</span></a>
+<a href="#uso" aria-label="Cómo funciona" title="Cómo funciona"><svg class="nav-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M3 12h18"/></svg><span class="nav-texto">Cómo funciona</span></a>
+<a href="#ayuda" aria-label="Ayuda" title="Ayuda"><svg class="nav-icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8C12.5 12 12 12.3 12 14M12 17h.01"/></svg><span class="nav-texto">Ayuda</span></a>
+</nav></div>
+<div class="hero" id="inicio"><div class="etiqueta">Una nueva forma de coleccionar</div><h1>Más que un pin.<br><span>Una colección en tus manos.</span></h1><p>Coleccionables artesanales elaborados con sobres de Pokémon TCG e integrados con tecnología NFC.</p><a class="boton" href="#colecciones">Descubrir colecciones</a></div>
+<main>
+<section id="proyecto"><h2>El proyecto</h2><p class="subtitulo">Conectamos el coleccionismo físico con una experiencia digital.</p><div class="grid">
+<article class="tarjeta"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg><h3>Tecnología NFC</h3><p>Acerca tu celular compatible para acceder al contenido digital asociado con tu pin.</p></article>
+<article class="tarjeta"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><h3>Colecciones temáticas</h3><p>Cada expansión cuenta con su propia identidad, catálogo y contenido digital.</p></article>
+<article class="tarjeta"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 13-6l3 3M20 3v5h-5M20 13a8 8 0 0 1-13 6l-3-3M4 21v-5h5"/></svg><h3>Fabricación artesanal</h3><p>Reutilizamos envoltorios de Pokémon TCG para crear nuevas piezas coleccionables.</p></article>
+<article class="tarjeta"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><h3>Sin aplicaciones adicionales</h3><p>Explora el contenido desde el navegador de tu celular compatible con NFC.</p></article>
+</div></section>
+<section id="colecciones"><h2>Nuestras colecciones</h2><p class="subtitulo">Cada pin. Una expansión. Una experiencia diferente.</p><div class="grid">
+<article class="tarjeta coleccion"><div class="pin" style="--acento:#e5c66b;--brillo:#78602b"><strong>30th</strong><span>CLASSIC</span><small>SMART PIN</small></div><h3>30th Celebration</h3><p>Classic Collection</p><span class="estado disponible">Prototipo funcional</span></article>
+<article class="tarjeta coleccion"><div class="pin" style="--acento:#bd9ae9;--brillo:#513174"><strong>PITCH</strong><span>BLACK</span><small>SMART PIN</small></div><h3>Pitch Black</h3><p>Colección temática</p><span class="estado">Próximamente</span></article>
+<article class="tarjeta coleccion"><div class="pin" style="--acento:#87d5b9;--brillo:#285d50"><strong>PERFECT</strong><span>ORDER</span><small>SMART PIN</small></div><h3>Perfect Order</h3><p>Colección temática</p><span class="estado">Próximamente</span></article>
+<article class="tarjeta coleccion"><div class="pin" style="--acento:#f0a16c;--brillo:#76372b"><strong>DELTA</strong><span>REIGN</span><small>SMART PIN</small></div><h3>Delta Reign</h3><p>Colección temática</p><span class="estado">Próximamente</span></article>
+</div></section>
+<section id="uso"><h2>Cómo utilizar tu Smart Pin</h2><div class="tarjeta">
+<div class="paso"><div class="numero">1</div><div><h3>Activa el NFC</h3><p>Comprueba que tu teléfono sea compatible y activa la función NFC si es necesario.</p></div></div>
+<div class="paso"><div class="numero">2</div><div><h3>Acerca el pin</h3><p>Con el celular desbloqueado, acerca la etiqueta del pin a la zona de lectura NFC.</p></div></div>
+<div class="paso"><div class="numero">3</div><div><h3>Abre la colección</h3><p>Selecciona la notificación o enlace que aparezca en tu dispositivo.</p></div></div>
+<div class="paso"><div class="numero">4</div><div><h3>Explora</h3><p>Consulta el catálogo y las funciones disponibles para tu expansión.</p></div></div>
+</div></section>
+<section id="ayuda"><h2>Preguntas frecuentes</h2>
+<details><summary>¿Necesito instalar una aplicación?</summary><p>No. Un celular compatible con lectura de enlaces NFC puede abrir el contenido directamente en su navegador.</p></details>
+<details><summary>¿El pin necesita batería?</summary><p>No. Las etiquetas NFC son pasivas y reciben energía durante la lectura realizada por el celular.</p></details>
+<details><summary>¿Necesito conexión a internet?</summary><p>Sí. El contenido digital está alojado en una plataforma web.</p></details>
+<details><summary>¿Todos los pines muestran lo mismo?</summary><p>No. Cada expansión cuenta con su propio catálogo y contenido asociado.</p></details>
+<details><summary>¿Qué hago si mi celular no lee el pin?</summary><p>Comprueba que el NFC esté activado, desbloquea el teléfono, retira fundas metálicas si las utilizas e intenta acercar el pin a diferentes zonas de la parte posterior del celular.</p></details>
+<details><summary>¿Es un producto oficial de Pokémon?</summary><p>No. Smart Collection es un proyecto artesanal independiente, sin afiliación oficial con The Pokémon Company.</p></details>
+</section></main>
+<footer><strong>SMART COLLECTION</strong><p>Physical × Digital</p><p>Proyecto artesanal independiente. Producto no oficial.</p><p>Pokémon y sus marcas pertenecen a sus respectivos titulares.</p><p>2026 · Versión 2.6</p><a href="#inicio">Volver arriba ↑</a></footer>
+<script>
+(function(){
+'use strict';
+const encabezado=document.getElementById('encabezado');
+const enlaces=Array.from(document.querySelectorAll('#menu a'));
+const ids=['inicio','proyecto','colecciones','uso','ayuda'];
+let pendiente=false;
+function obtenerScroll(){return Math.max(0,window.scrollY||0,document.documentElement.scrollTop||0,document.body.scrollTop||0);}
+function marcarActivo(id){enlaces.forEach(a=>{const activo=a.getAttribute('href')==='#'+id;a.classList.toggle('activo',activo);if(activo)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+function ajustarAltura(){document.documentElement.style.setProperty('--altura-menu',encabezado.offsetHeight+'px');}
+function actualizar(){const y=obtenerScroll();if(y>110)encabezado.classList.add('compacto');else if(y<20)encabezado.classList.remove('compacto');ajustarAltura();let activa='inicio';if(y>=20){const limite=encabezado.offsetHeight+60;ids.forEach(id=>{if(document.getElementById(id).getBoundingClientRect().top<=limite)activa=id;});if(y>100&&y+window.innerHeight>=document.documentElement.scrollHeight-10)activa='ayuda';}marcarActivo(activa);pendiente=false;}
+function solicitar(){if(!pendiente){pendiente=true;requestAnimationFrame(actualizar);}}
+function irASeccion(id,cambiarURL){const destino=document.getElementById(id);if(!destino||!ids.includes(id))return;if(id==='inicio'){encabezado.classList.remove('compacto');ajustarAltura();window.scrollTo(0,0);}else{encabezado.classList.add('compacto');ajustarAltura();window.scrollTo(0,Math.max(0,destino.getBoundingClientRect().top+obtenerScroll()-encabezado.offsetHeight-12));}marcarActivo(id);if(cambiarURL){try{history.replaceState(null,'','#'+id);}catch(e){console.warn(e);}}solicitar();}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);if(ids.includes(id)){e.preventDefault();irASeccion(id,true);}}));
+window.addEventListener('scroll',solicitar,{passive:true});window.addEventListener('resize',solicitar);window.addEventListener('pageshow',solicitar);window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(ids.includes(id))irASeccion(id,false);else solicitar();});if('ResizeObserver' in window)new ResizeObserver(solicitar).observe(encabezado);actualizar();window.addEventListener('load',()=>{const id=location.hash.slice(1);if(ids.includes(id))irASeccion(id,false);else solicitar();});console.log('Smart Collection V2.6 - Navegación activa');
+})();
+</script>
+</body>
+</html>

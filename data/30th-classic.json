@@ -1,0 +1,278 @@
+{
+  "id": "30th-classic",
+  "titulo": "30th Celebration",
+  "subtitulo": "Classic Collection",
+  "imagenBase": "https://cdn.pooka.app/card/en-me55c-",
+  "cartas": [
+    {
+      "id": "58",
+      "nombre": "Pikachu",
+      "rareza": "Common",
+      "numero": "58/102",
+      "expansion": "Base Set",
+      "anio": 1999,
+      "posicion": 1
+    },
+    {
+      "id": "4",
+      "nombre": "Charizard",
+      "rareza": "Rare Holo",
+      "numero": "4/102",
+      "expansion": "Base Set",
+      "anio": 1999,
+      "posicion": 2
+    },
+    {
+      "id": "18",
+      "nombre": "Misty",
+      "rareza": "Rare Holo",
+      "numero": "18/132",
+      "expansion": "Gym Heroes",
+      "anio": 2000,
+      "posicion": 3
+    },
+    {
+      "id": "69",
+      "nombre": "Erika's Jigglypuff",
+      "rareza": "Common",
+      "numero": "69/132",
+      "expansion": "Gym Challenge",
+      "anio": 2000,
+      "posicion": 4
+    },
+    {
+      "id": "25",
+      "nombre": "Sneasel",
+      "rareza": "Rare",
+      "numero": "25/111",
+      "expansion": "Neo Genesis",
+      "anio": 2000,
+      "posicion": 5
+    },
+    {
+      "id": "106",
+      "nombre": "Shining Celebi",
+      "rareza": "Rare Secret",
+      "numero": "106/105",
+      "expansion": "Neo Destiny",
+      "anio": 2002,
+      "posicion": 6
+    },
+    {
+      "id": "149",
+      "nombre": "Lugia",
+      "rareza": "Rare Secret",
+      "numero": "149/147",
+      "expansion": "Aquapolis",
+      "anio": 2003,
+      "posicion": 7
+    },
+    {
+      "id": "5",
+      "nombre": "Delcatty",
+      "rareza": "Rare Holo",
+      "numero": "5/109",
+      "expansion": "Ruby & Sapphire",
+      "anio": 2003,
+      "posicion": 8
+    },
+    {
+      "id": "19",
+      "nombre": "Dark Tyranitar",
+      "rareza": "Rare",
+      "numero": "19/109",
+      "expansion": "Team Rocket Returns",
+      "anio": 2004,
+      "posicion": 9
+    },
+    {
+      "id": "108",
+      "nombre": "Scizor ex",
+      "rareza": "Rare Holo ex",
+      "numero": "108/115",
+      "expansion": "Unseen Forces",
+      "anio": 2005,
+      "posicion": 10
+    },
+    {
+      "id": "11",
+      "nombre": "Metagross δ",
+      "rareza": "Rare Holo",
+      "numero": "11/113",
+      "expansion": "Delta Species",
+      "anio": 2005,
+      "posicion": 11
+    },
+    {
+      "id": "106p",
+      "nombre": "Palkia LV.X",
+      "rareza": "Rare Holo LV.X",
+      "numero": "106/106",
+      "expansion": "Great Encounters",
+      "anio": 2008,
+      "posicion": 12
+    },
+    {
+      "id": "43",
+      "nombre": "Uxie",
+      "rareza": "Rare",
+      "numero": "43/146",
+      "expansion": "Legends Awakened",
+      "anio": 2008,
+      "posicion": 13
+    },
+    {
+      "id": "47",
+      "nombre": "Crobat G",
+      "rareza": "Uncommon",
+      "numero": "47/127",
+      "expansion": "Platinum",
+      "anio": 2009,
+      "posicion": 14
+    },
+    {
+      "id": "94",
+      "nombre": "Gengar",
+      "rareza": "Rare Prime",
+      "numero": "94/102",
+      "expansion": "Triumphant",
+      "anio": 2010,
+      "posicion": 15
+    },
+    {
+      "id": "99",
+      "nombre": "Darkrai & Cresselia LEGEND (Superior)",
+      "rareza": "LEGEND",
+      "numero": "99/102",
+      "expansion": "Triumphant",
+      "anio": 2010,
+      "posicion": 16
+    },
+    {
+      "id": "100",
+      "nombre": "Darkrai & Cresselia LEGEND (Inferior)",
+      "rareza": "LEGEND",
+      "numero": "100/102",
+      "expansion": "Triumphant",
+      "anio": 2010,
+      "posicion": 17
+    },
+    {
+      "id": "101",
+      "nombre": "N",
+      "rareza": "Rare Ultra",
+      "numero": "101/101",
+      "expansion": "Noble Victories",
+      "anio": 2011,
+      "posicion": 18
+    },
+    {
+      "id": "85",
+      "nombre": "Rayquaza-EX",
+      "rareza": "Rare Holo EX",
+      "numero": "85/124",
+      "expansion": "Dragons Exalted",
+      "anio": 2012,
+      "posicion": 19
+    },
+    {
+      "id": "11g",
+      "nombre": "Genesect-EX",
+      "rareza": "Rare Holo EX",
+      "numero": "11/101",
+      "expansion": "Plasma Blast",
+      "anio": 2013,
+      "posicion": 20
+    },
+    {
+      "id": "106m",
+      "nombre": "M Gardevoir-EX",
+      "rareza": "Rare Holo EX",
+      "numero": "106/160",
+      "expansion": "Primal Clash",
+      "anio": 2015,
+      "posicion": 21
+    },
+    {
+      "id": "41",
+      "nombre": "Greninja BREAK",
+      "rareza": "Rare BREAK",
+      "numero": "41/122",
+      "expansion": "BREAKpoint",
+      "anio": 2016,
+      "posicion": 22
+    },
+    {
+      "id": "89",
+      "nombre": "Solgaleo-GX",
+      "rareza": "Rare Holo GX",
+      "numero": "89/149",
+      "expansion": "Sun & Moon",
+      "anio": 2017,
+      "posicion": 23
+    },
+    {
+      "id": "57",
+      "nombre": "Buzzwole-GX",
+      "rareza": "Rare Holo GX",
+      "numero": "57/111",
+      "expansion": "Crimson Invasion",
+      "anio": 2017,
+      "posicion": 24
+    },
+    {
+      "id": "33",
+      "nombre": "Pikachu & Zekrom-GX",
+      "rareza": "Rare Holo GX",
+      "numero": "33/181",
+      "expansion": "Team Up",
+      "anio": 2019,
+      "posicion": 25
+    },
+    {
+      "id": "138",
+      "nombre": "Zacian V",
+      "rareza": "Holo Rare V",
+      "numero": "138/202",
+      "expansion": "Sword & Shield",
+      "anio": 2020,
+      "posicion": 26
+    },
+    {
+      "id": "50",
+      "nombre": "Raikou",
+      "rareza": "Amazing Rare",
+      "numero": "050/185",
+      "expansion": "Vivid Voltage",
+      "anio": 2020,
+      "posicion": 27
+    },
+    {
+      "id": "114",
+      "nombre": "Mew VMAX",
+      "rareza": "Holo Rare VMAX",
+      "numero": "114/264",
+      "expansion": "Fusion Strike",
+      "anio": 2021,
+      "posicion": 28
+    },
+    {
+      "id": "123",
+      "nombre": "Arceus VSTAR",
+      "rareza": "Holo Rare VSTAR",
+      "numero": "123/172",
+      "expansion": "Brilliant Stars",
+      "anio": 2022,
+      "posicion": 29
+    },
+    {
+      "id": "203",
+      "nombre": "Magikarp",
+      "rareza": "Illustration Rare",
+      "numero": "203/193",
+      "expansion": "Paldea Evolved",
+      "anio": 2023,
+      "posicion": 30
+    }
+  ]
+}
